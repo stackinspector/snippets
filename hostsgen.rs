@@ -155,29 +155,25 @@ fn main() {
     } else {
         Box::new(io::stdout().lock())
     };
-    loop {
-        if let Some((url, domain)) = list.next() {
-            let dns_res = ureq::get(url)
-                .set("accept", "application/dns-json")
-                .set("User-Agent", "curl/8.9.1")
-                .call().unwrap();
-            assert_eq!(dns_res.status(), 200);
-            let dns_res: DnsRes = serde_json::from_reader(dns_res.into_reader()).unwrap();
-            assert_eq!(dns_res.status, 0);
-            // TODO: serde-rs/serde#745
-            // for item in dns_res.answer {
-            //     if let DnsAnswer::A(ipv4) = item {
-            //         dst_h.write_fmt(format_args!("{ipv4} {domain}")).unwrap();
-            //     }
-            // }
-            for DnsAnswer { ty, data } in dns_res.answer {
-                if ty == 1 {
-                    let ip: IpAddr = data.parse().unwrap();
-                    dst_h.write_fmt(format_args!("{ip} {domain}")).unwrap();
-                }
+    while let Some((url, domain)) = list.next() {
+        let dns_res = ureq::get(url)
+            .set("accept", "application/dns-json")
+            .set("User-Agent", "curl/8.9.1")
+            .call().unwrap();
+        assert_eq!(dns_res.status(), 200);
+        let dns_res: DnsRes = serde_json::from_reader(dns_res.into_reader()).unwrap();
+        assert_eq!(dns_res.status, 0);
+        // TODO: serde-rs/serde#745
+        // for item in dns_res.answer {
+        //     if let DnsAnswer::A(ipv4) = item {
+        //         dst_h.write_fmt(format_args!("{ipv4} {domain}")).unwrap();
+        //     }
+        // }
+        for DnsAnswer { ty, data } in dns_res.answer {
+            if ty == 1 {
+                let ip: IpAddr = data.parse().unwrap();
+                dst_h.write_fmt(format_args!("{ip} {domain}")).unwrap();
             }
-        } else {
-            break;
         }
     }
 }

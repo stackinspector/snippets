@@ -22,7 +22,7 @@ fn main() {
         let mut record = record.iter();
         let name = record.next().unwrap();
         let filename_prefix = record.next().unwrap();
-        assert!(matches!(record.next(), None));
+        assert!(record.next().is_none());
 
         let illegal_chars = ['\u{2067}', '\u{2066}', '\u{202d}'];
         let filename_prefix = filename_prefix
