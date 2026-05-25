@@ -37,6 +37,10 @@ path = "csv-filelist-rename.rs"
 name = "diffinder"
 path = "diffinder.rs"
 
+[[bin]]
+name = "sony-shutter-count"
+path = "sony-shutter-count.rs"
+
 [profile.release]
 overflow-checks = true
 
@@ -50,3 +54,4 @@ serde = { version = "1.0", features = ["derive"] }
 serde_json = "1"
 csv = "1.3.1"
 tar = "0.4"
+phf = { version = "0.13", features = ["macros"] }
