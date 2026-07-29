@@ -41,6 +41,10 @@ path = "diffinder.rs"
 name = "sony-shutter-count"
 path = "sony-shutter-count.rs"
 
+[[bin]]
+name = "rename-materials"
+path = "rename-materials.rs"
+
 [profile.release]
 overflow-checks = true
 
